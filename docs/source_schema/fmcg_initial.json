@@ -1,0 +1,80 @@
+{
+  "column_count": 41,
+  "constraint_count": 7,
+  "constraints": [
+    {
+      "column_name": "category_id",
+      "constraint_name": "PK_categories",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "categories",
+      "table_schema": "fmcg_sales"
+    },
+    {
+      "column_name": "city_id",
+      "constraint_name": "PK_cities",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "cities",
+      "table_schema": "fmcg_sales"
+    },
+    {
+      "column_name": "country_id",
+      "constraint_name": "PK_countries",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "countries",
+      "table_schema": "fmcg_sales"
+    },
+    {
+      "column_name": "customer_id",
+      "constraint_name": "PK_customers",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "customers",
+      "table_schema": "fmcg_sales"
+    },
+    {
+      "column_name": "employee_id",
+      "constraint_name": "PK_employees",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "employees",
+      "table_schema": "fmcg_sales"
+    },
+    {
+      "column_name": "product_id",
+      "constraint_name": "PK_products",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "products",
+      "table_schema": "fmcg_sales"
+    },
+    {
+      "column_name": "sales_id",
+      "constraint_name": "PK_sales",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1,
+      "table_name": "sales",
+      "table_schema": "fmcg_sales"
+    }
+  ],
+  "created_at_utc": "2026-11-27T15:38:08.140100+00:00",
+  "data_rows_read": 0,
+  "output_metadata_path": "data/raw/fmcg_initial/_metadata",
+  "profile_phase": "A-B",
+  "snapshot_id": "fmcg_initial",
+  "source_database": "xomdata_dataset",
+  "source_database_collation": "SQL_Latin1_General_CP1_CI_AS",
+  "source_schema": "fmcg_sales",
+  "source_schema_hash": "5228bbbe761bfabe13f450e2c9295f50cd362c153c8961f5425720ff4a2bb007",
+  "tables": [
+    "categories",
+    "cities",
+    "countries",
+    "customers",
+    "employees",
+    "products",
+    "sales"
+  ]
+}
