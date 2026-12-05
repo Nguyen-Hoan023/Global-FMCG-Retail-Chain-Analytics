@@ -102,19 +102,19 @@ Các `*_key` là khóa thay thế của mart để tạo quan hệ ổn định 
 
 Mỗi phân tích bên dưới đi kèm tệp CSV để đối chiếu với kết quả truy vấn. [Thư mục kết quả SQL](ADHOC/)
 
-### Lượng bán và doanh thu tính toán trong kỳ
+### 1. Lượng bán và doanh thu tính toán trong kỳ
 
 Toàn kỳ ghi nhận **6.758.125 dòng bán** và **87.882.708 đơn vị**. Theo công thức dùng trong mô hình, doanh thu trước chiết khấu khoảng **4,466 tỷ**, giá trị chiết khấu khoảng **133,814 triệu** và doanh thu sau chiết khấu khoảng **4,332 tỷ**. Các tổng này là số đối chiếu cho trang Overview, bao gồm cả những dòng chưa rõ ngày.
 
 Kết quả: [q1.csv](ADHOC/q1.csv).
 
-### Quy mô danh mục và khoảng giá theo ngành
+### 2. Quy mô danh mục và khoảng giá theo ngành
 
 Danh mục gồm **452 SKU thuộc 11 ngành**. Truy vấn trả số SKU và giá trung bình, thấp nhất, cao nhất từ catalog. Các thống kê giá chỉ mô tả giá lưu trong danh mục, chưa chứng minh giá thực tế theo từng giao dịch.
 
 Kết quả: [q2.csv](ADHOC/q2.csv).
 
-### Mười thành phố có nhiều hồ sơ khách hàng nhất
+### 3. Mười thành phố có nhiều hồ sơ khách hàng nhất
 
 Top 10 là Tucson (**1.104 khách**), Columbus (**1.096**), Indianapolis (**1.090**), Fort Wayne (**1.088**), Sacramento (**1.085**), Charlotte (**1.082**), Phoenix (**1.079**), Yonkers (**1.075**), Honolulu (**1.070**) và Oklahoma (**1.069**).
 
@@ -122,7 +122,7 @@ Truy vấn đếm hồ sơ khách theo thành phố/quốc gia. Đây không ph�
 
 Kết quả: [q3.csv](ADHOC/q3.csv).
 
-### Năm SKU có lượng bán cao nhất trong từng ngành
+### 4. Năm SKU có lượng bán cao nhất trong từng ngành
 
 Truy vấn xếp hạng sản phẩm trong từng category bằng quantity và dùng mã sản phẩm làm tiêu chí phụ để xử lý thứ tự ổn định khi bằng điểm. Có 55 dòng kết quả, năm sản phẩm cho mỗi ngành.
 
@@ -130,7 +130,7 @@ Tên sản phẩm có trường hợp nhìn không khớp ngành được gán, 
 
 Kết quả: [q6.csv](ADHOC/q6.csv).
 
-### Tần suất mua theo số ngày mua của khách
+### 5. Tần suất mua theo số ngày mua của khách
 
 Mỗi cặp khách hàng và ngày bán được tính là một ngày mua của khách. Dữ liệu có **5.203.059 cặp**, trung bình **1,2859 dòng bán** và **16,7216 đơn vị** mỗi cặp. Cả **98.759 khách** có ít nhất hai ngày mua được ghi nhận. Phép đếm ngày chỉ dùng những dòng có ngày bán, còn tổng toàn kỳ vẫn bao gồm **879.161 đơn vị** chưa rõ ngày.
 
@@ -138,7 +138,7 @@ Ngưỡng hai ngày đưa toàn bộ khách vào cùng một nhóm. Để hiểu
 
 Tệp CSV được xuất dưới dạng dữ liệu không có hàng tiêu đề. Định nghĩa và số liệu theo ngày mua nằm trong tài liệu đối chiếu. [Kết quả CSV](ADHOC/q8.csv) · [Chi tiết cách tính](docs/p2_quantity_results.md)
 
-### SKU chưa ghi nhận bán trong kỳ
+### 6. SKU chưa ghi nhận bán trong kỳ
 
 Không có SKU zombie trong snapshot: **0/452 SKU chưa ghi nhận bán**. Danh sách trong CSV là 10 SKU có lượng bán thấp nhất, không phải SKU chưa bán.
 
@@ -146,7 +146,7 @@ Vì toàn bộ danh mục đều phát sinh bán, mức bán thấp là dấu hi
 
 Kết quả: [q10.csv](ADHOC/q10.csv).
 
-### Bốn nhóm khách hàng theo chi tiêu tính toán
+### 7. Bốn nhóm khách hàng theo chi tiêu tính toán
 
 Khách được chia thành bốn nhóm gần bằng nhau theo tổng chi tiêu tính toán từ quantity, giá catalog và discount. Nhóm Top 25% có **24.690 khách**, đóng góp **44,12%** tổng chi tiêu tính toán; nhóm thấp nhất có **24.689 khách**, đóng góp **6,85%**.
 
@@ -154,7 +154,7 @@ Phân khúc cho thấy mức tập trung của chi tiêu tính từ giá danh m�
 
 Kết quả: [q12.csv](ADHOC/q12.csv).
 
-### Tỷ trọng doanh thu tính toán theo ngành và tháng
+### 8. Tỷ trọng doanh thu tính toán theo ngành và tháng
 
 SQL chia doanh thu tính toán của từng ngành cho tổng doanh thu tính toán của tháng tương ứng. **Confections đứng đầu theo tỷ trọng ở từng tháng từ tháng 1 đến tháng 5**, chiếm **12,81%–12,96%**, với tháng 5 chỉ gồm ngày 01–09/05. Phần thiếu ngày có nhóm riêng ở cuối kết quả và có mẫu số riêng. Ma trận trên Overview dùng tỷ trọng **số lượng** nên cần đọc theo định nghĩa của từng đầu ra.
 
