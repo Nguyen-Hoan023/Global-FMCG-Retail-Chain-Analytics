@@ -1,0 +1,75 @@
+fmcg_sales
+Retail
+Chuỗi siêu thị FMCG đa quốc gia (Xóm Mart): snapshot 4 tháng với ~6.7M giao dịch, 11 ngành hàng, 23 nhân viên thu ngân, 98k khách hàng.
+Bối cảnh
+Xóm Mart
+Bán lẻ FMCG đa quốc gia
+
+Xóm Mart - Global FMCG Retail Chain
+Xóm Mart là chuỗi siêu thị FMCG (Fast-Moving Consumer Goods) đa quốc gia, phân phối đồ uống, gia vị, bánh kẹo, sữa, ngũ cốc, thịt, nông sản, hải sản và các mặt hàng tiêu dùng nhanh khác. Mạng lưới trải dài hơn 200 thành phố thuộc gần 210 quốc gia trên hệ thống mã địa lý nội bộ, phục vụ gần 100.000 khách hàng cá nhân đăng ký thẻ thành viên. Catalog hiện tại có 452 SKU thuộc 11 ngành hàng, được vận hành bởi đội ngũ 23 nhân viên thu ngân chủ lực đang trực tiếp xử lý giao dịch.
+
+Phạm vi dữ liệu
+Dataset bạn nhận là snapshot 4 tháng giao dịch năm 2018 - một lát cắt riêng biệt khoảng 6,75 triệu dòng bán hàng ghi lại chi tiết từng line-item của mỗi hóa đơn. Đây không phải toàn bộ lịch sử công ty: snapshot này được trích xuất nhằm phục vụ chiến dịch tối ưu vận hành quý kế tiếp.
+
+Cấu trúc business
+Xóm Mart hoạt động theo mô hình central merchandising + multi-region retail:
+
+Merchandising HQ quyết định catalog, giá niêm yết, chương trình khuyến mãi & chiết khấu thường niên. Margin gross trung bình ~25-35%, riêng nhóm Beverages và Confections quay vòng nhanh nhưng biên thấp, trong khi Seafood và Meat/Poultry có biên cao nhưng tồn kho rủi ro (vitality days ngắn).
+Regional operations quản lý cửa hàng, nhân sự tuyến đầu (thu ngân). Mỗi giao dịch luôn được gắn với một nhân viên cụ thể để theo dõi năng suất.
+Customer master thống nhất, mỗi khách thuộc 1 thành phố, mỗi thành phố thuộc 1 quốc gia trong hệ thống mã địa lý nội bộ. Lưu ý: mã quốc gia 2 ký tự ở đây là mã nội bộ, không phải ISO 3166 thật - đừng so sánh chéo với hệ thống bên ngoài.
+Pain points đang nóng
+Doanh thu chưa minh bạch theo dòng thời gian - ban giám đốc muốn biết tháng nào tăng, tháng nào sụt, ngành hàng nào kéo trend.
+Hiệu suất SKU chênh lệch lớn - nghi ngờ ~20% sản phẩm "zombie" tồn kho mà chưa từng bán, đồng thời có nhóm bán chạy nhưng biên lợi nhuận mỏng.
+Customer retention chưa đo - chưa rõ tỷ lệ khách quay lại lần thứ 2 trong cùng period, ai là khách VIP, basket size trung bình ra sao.
+KPI nhân viên không minh bạch - HR chưa có cơ sở dữ liệu thưởng/phạt theo doanh số. Có thật sự là 80/20 (vài người gánh phần lớn doanh thu) không?
+Phân bổ địa lý thiếu cơ sở - chưa biết thành phố/quốc gia nào đang đóng góp doanh thu chính, đâu là thị trường tiềm năng để mở rộng.
+Trách nhiệm của bạn (Data Analyst)
+Bạn là junior data analyst vừa join team Insights & Reporting. Mỗi sáng inbox nhận yêu cầu ad-hoc từ Head of Finance, Head of Merchandising, Head of CRM, Head of People Ops, VP Regional, từ câu hỏi 1 con số đơn giản đến phân tích đa chiều cho board meeting. Độ khó tăng dần, đầu ra phải đủ rõ để stakeholder copy-paste vào slide.
+Yêu cầu ad-hoc
+Q1: Tổng actual revenue trong 4 tháng.
+Em ơi, anh cần con số gấp cho slide opening board meeting sáng mai: tổng doanh thu thực tế (sau khi đã trừ chiết khấu) trong toàn bộ 4 tháng snapshot này là bao nhiêu USD? 1 con số duy nhất, không phân rã.
+
+Q2: Liệt kê categories và số lượng SKU.
+Chị làm slide product mix overview, cần em liệt kê tất cả ngành hàng mình đang bán, kèm số lượng sản phẩm trong mỗi ngành. Sắp xếp theo alphabet để chị copy vào slide.
+
+Q3: Top 10 thành phố có nhiều khách hàng nhất.
+Em ơi, team CRM đang lập kế hoạch tổ chức event tri ân khách thân thiết. Anh cần top 10 thành phố tập trung nhiều khách hàng nhất để chọn địa điểm. Gửi anh tên thành phố, quốc gia tương ứng, và số khách của mỗi thành phố.
+
+Q4: Số lượng nhân viên theo giới tính.
+Chị đang chuẩn bị báo cáo D&I cho HR quarterly review. Cần em đếm nhanh giúp chị: hiện tại đội thu ngân đang có bao nhiêu nhân viên nam, bao nhiêu nữ? Output đơn giản 2 dòng.
+
+Q5: Tháng có doanh thu cao nhất.
+Anh muốn biết trong 4 tháng snapshot này, tháng nào doanh thu cao nhất và cao bao nhiêu. Cần để xác định mùa cao điểm cho lập kế hoạch nhập hàng quý sau. Gửi anh 1 dòng: tên tháng + doanh thu.
+
+Q6: Top 5 sản phẩm bán chạy nhất theo từng category.
+Q7: AOV (Average Order Value) toàn hệ thống.
+
+Chị cần biết giá trị trung bình của một hóa đơn (gộp tất cả dòng sản phẩm cùng mã giao dịch lại) để so sánh với benchmark ngành. 1 con số USD. Lưu ý: 1 hóa đơn có thể có nhiều dòng sản phẩm, chị muốn AOV ở cấp hóa đơn, không phải cấp dòng.
+
+Q8: Khách hàng mua lại so với khách mua một lần.
+Em giúp chị tính nhanh tỷ lệ khách quay lại so với khách chỉ mua 1 lần trong 4 tháng snapshot này. Output 2 dòng: nhóm 'quay lại' (mua từ 2 hóa đơn trở lên) và nhóm 'một lần' - kèm số lượng khách và tỷ lệ %.
+
+Q9: Số ngày gắn bó trung bình của khách hàng theo giới tính.
+
+HR đang review chính sách thâm niên. Em giúp chị tính số ngày làm việc trung bình của nhân viên thu ngân, chia theo giới tính, tính đến ngày cuối snapshot (30/04/2018). Output: giới tính + số ngày trung bình.
+
+Q10: Sản phẩm Zombie – chưa từng được bán.
+Merchandising nghi ngờ có một số sản phẩm nằm trong catalog nhưng chưa từng bán được dòng nào trong 4 tháng snapshot. Em list giúp anh toàn bộ SKU đó để team clearance xử lý. Gửi anh: mã sản phẩm, tên sản phẩm, ngành hàng, mức giá niêm yết.
+
+Q11: Doanh thu theo tháng và doanh thu lũy kế.
+
+Em chuẩn bị slide cho CEO presentation: với mỗi tháng trong snapshot, xuất doanh thu của tháng đó và doanh thu cộng dồn từ đầu period đến hết tháng đó. Tháng-doanh thu để nhìn trend, tích luỹ để nhìn scale. Sắp xếp theo trình tự thời gian.
+Q12: Phân khúc khách hàng theo chi tiêu (quartiles).
+
+Chị cần phân nhóm khách hàng để team CRM thiết kế chương trình loyalty. Chia toàn bộ khách thành 4 nhóm bằng nhau theo tổng chi tiêu: nhóm cao nhất (top 25%), trên trung bình, dưới trung bình, thấp nhất. Với mỗi nhóm, xuất: tên nhóm, số khách, tổng chi tiêu nhóm, chi tiêu trung bình mỗi khách trong nhóm.
+
+Q13: Tỷ trọng doanh thu từng category theo tháng.
+Anh nghi cơ cấu doanh thu giữa các ngành hàng đang lệch theo từng tháng - có ngành lên, có ngành xuống. Em xuất giúp anh bảng tỷ trọng % doanh thu của từng ngành hàng theo từng tháng (tổng mỗi tháng = 100%). Anh cần để overlay biểu đồ stacked bar trong slide HĐQT.
+
+
+
+Q14: Top performers trên cửa sổ rolling 30 ngày.
+HR đang xây policy thưởng hiệu suất. Em giúp anh xác định với mỗi nhân viên, doanh số rolling 30 ngày cao nhất họ đạt được trong snapshot là bao nhiêu, và rơi vào cửa sổ thời gian nào. Output: nhân viên, doanh số rolling 30 ngày max, ngày bắt đầu cửa sổ đó. Sắp xếp giảm dần theo doanh số.
+
+WQ15: Các cặp sản phẩm thường được mua cùng nhau.
+Team marketing đang thiết kế bộ combo bundle. Em giúp anh phát hiện top 20 cặp sản phẩm hay được mua chung trong cùng 1 hóa đơn. Chỉ xét hóa đơn có từ 2 sản phẩm khác nhau trở lên. Output: tên sản phẩm A, tên sản phẩm B, số lần xuất hiện chung, tỷ lệ % trên tổng số hóa đơn.

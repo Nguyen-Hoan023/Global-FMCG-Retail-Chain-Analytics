@@ -22,9 +22,9 @@ Chọn các câu hỏi mà snapshot hiện có thể trả lời trung thực, t
 - May chỉ gồm **1–9 May 2018**. Giữ thành một giai đoạn riêng hoặc so theo trung bình mỗi ngày; không đặt tổng May ngang hàng với tháng đủ.
 - Các KPI không cần ngày vẫn có thể dùng đủ 6,758,125 dòng. KPI theo thời gian có 6,690,599 dòng ngày hợp lệ; cần thể hiện rõ mẫu số.
 
-### Định nghĩa doanh thu hiện trạng
+### Định nghĩa doanh thu trong mart P3
 
-Chưa đưa `Revenue` hoặc `Net Sales` vào KPI đã chốt. `sales.total_price` đều bằng 0. `quantity × products.price` có thể làm doanh thu gộp ứng viên, nhưng cần xác nhận `products.price` là đơn giá bán và tiền tệ. Công thức thuần `quantity × price × (1-discount)` chỉ hợp lệ nếu discount lưu ở thang 0–1; các giá trị đang thấy là 0, 0.10, 0.20 nhưng bản thân phân phối không xác minh được quy ước này. Xem các số độ nhạy trong [data_quality.md](data_quality.md).
+Mart P3 áp dụng định nghĩa người dùng chốt theo brief: `gross = quantity × products.price`; `discount amount = gross × discount`; `net revenue = gross × (1 − discount)`. `sales.total_price` đều bằng 0 nên không dùng. Discount trong snapshot là 0, 0.10 hoặc 0.20; mart chỉ tính amount cho dòng có quantity hợp lệ, discount trong [0,1] và price dương. Đơn vị hiển thị theo brief (USD); nguồn không có cột currency.
 
 ## Câu hỏi 2 — Các mức discount có đi cùng khác biệt về quantity trung bình không?
 
@@ -42,21 +42,21 @@ Các giá trị đã quan sát: discount 0 → **13.002243 units/line**; 0.10 �
 
 - **So sánh quốc gia:** không phù hợp vì toàn bộ fact gắn với United States; 205/206 country members không có fact.
 - **Giỏ hàng / số mặt hàng trong giao dịch:** không phù hợp với snapshot này vì `transaction_number` xuất hiện đúng một lần trên mỗi dòng. Không suy ra giao dịch nhiều sản phẩm.
-- **Doanh thu theo nhân viên/category:** chưa phù hợp cho đến khi xác nhận công thức giá và discount; không dùng `total_price`.
+- **Doanh thu theo nhân viên/category:** có thể tính theo công thức brief trong mart; cần ghi rõ đây là metric theo công thức brief. Category mapping vẫn có các trường hợp cần xác minh trước khi đưa ra khuyến nghị ngành hàng.
 - **Discount gây tăng doanh số:** không thể kết luận nhân quả từ dữ liệu quan sát này; phân tích sơ bộ cũng cho thấy quantity trung bình gần như phẳng.
 
 ## Quyết định trước P2
 
 1. **Grain Fact:** một dòng fact cho mỗi dòng `sales` trong nguồn. `transaction_number` là thuộc tính/mã duy nhất theo snapshot, không đại diện cho giỏ hàng nhiều dòng.
 2. **KPI đã chốt:** sales lines, units sold, share of units, và average units per sales line theo discount/category (mang tính mô tả).
-3. **Doanh thu:** chưa chốt. Trước khi tạo cột revenue trong staging/mart, xác minh quy ước của discount, ý nghĩa/đơn vị/tiền tệ của `products.price`. Không lấy `sales.total_price`.
+3. **Doanh thu:** mart P3 đã áp dụng công thức brief. Không lấy `sales.total_price`; ghi rõ price lấy từ danh mục sản phẩm và đơn vị USD theo brief.
 4. **NULL ngày:** giữ dòng trong fact; khi làm xu hướng ngày/tháng, loại khỏi riêng visual thời gian hoặc nhóm vào `Unknown` và nêu mẫu số 6,690,599 dòng có ngày.
 5. **Tháng 5:** dùng như giai đoạn 1–9 May riêng hoặc so trung bình/ngày; không so tổng tháng với Jan–Apr.
 6. **Câu hỏi phân tích:** ưu tiên phân bố units theo category/product; giữ phân tích discount ở vai trò khám phá và tránh tuyên bố nhân quả.
 
 ## Cổng sẵn sàng sang P2
 
-Các quyết định về grain, NULL ngày, phạm vi May và KPI không phụ thuộc tiền đã được ghi ở trên. **Phần biến đổi số lượng và dimension có thể bắt đầu ở staging. Công thức doanh thu phải để pending** cho đến khi ngữ nghĩa giá/discount được xác minh; nếu không thể xác minh từ metadata hoặc người sở hữu dữ liệu, project phải ghi công thức như giả định và dán nhãn rõ trong dashboard/README, không trình bày nó như doanh thu thực tế đã xác nhận.
+Grain, NULL ngày, phạm vi May và KPI số lượng đã được kiểm tra ở staging. P3 đã dựng star schema và tính các amount theo định nghĩa brief; trong dashboard cần giữ nhãn công thức và đơn vị theo brief.
 
 ## Kết quả KPI P2 trên staging
 
@@ -70,4 +70,4 @@ Người dùng đã chạy `sql/02_staging/02d_quantity_kpis.sql`; các kết qu
 - **Zombie SKUs:** 0/452 chưa bán trong snapshot.
 - **Q4/Q9 (SQL-only):** 15 nhân viên nam, 8 nữ. Tại ngày cuối dữ liệu 2018-05-09, tenure trung bình là 5.14 năm nữ và 4.51 năm nam.
 
-Q2 category counts, Q3 top 10 cities và toàn bộ top 5 SKU/category được lưu ở [p2_quantity_results.md](p2_quantity_results.md). Các SKU đầu bảng ở nhiều category có tên sản phẩm nhìn không khớp category; xác minh taxonomy trước khi chuyển thứ hạng thành khuyến nghị restock. Q15 chưa chạy vì không có khóa giao dịch đáng tin cậy cho đồng mua; doanh thu, AOV, Q1/Q5/Q11–Q14 vẫn pending.
+Q2 category counts, Q3 top 10 cities và toàn bộ top 5 SKU/category được lưu ở [p2_quantity_results.md](p2_quantity_results.md). Các SKU đầu bảng ở nhiều category có tên sản phẩm nhìn không khớp category; xác minh taxonomy trước khi chuyển thứ hạng thành khuyến nghị restock. Q15 chưa chạy vì không có khóa hóa đơn đáng tin cậy. Doanh thu thuần được tính trong mart theo brief; AOV theo hóa đơn vẫn pending vì transaction_number không gom nhiều dòng.

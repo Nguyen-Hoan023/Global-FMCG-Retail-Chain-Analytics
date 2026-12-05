@@ -1,5 +1,7 @@
 # P1 — Hồ sơ chất lượng dữ liệu trên `raw`
 
+Các kết luận P1/P2 bên dưới ghi lại kết quả profiling ban đầu. P3 đã áp dụng công thức doanh thu theo brief và xây mart; trạng thái thực thi, số liệu đối chiếu và giới hạn diễn giải được cập nhật ở cuối tài liệu.
+
 ## Phạm vi và cách chạy
 
 Hồ sơ được lập trên snapshot `fmcg_initial` trong SQL Server local, chỉ đọc các bảng `raw.*`. Không có lệnh sửa dữ liệu nguồn hay dữ liệu `raw` trong P1. Snapshot đã được đối chiếu E4/E5 và sao lưu ở [extract_log.md](extract_log.md); file `.bak` được xác minh bằng `RESTORE VERIFYONLY` và khớp quy tắc `.gitignore` `*.bak` (workspace hiện chưa khởi tạo Git).
@@ -120,4 +122,27 @@ Ngày nhỏ nhất/lớn nhất sau staging giữ nguyên: **2018-01-01 00:00:04
 
 Top SKU theo category cho thấy nhiều mapping tên/category đáng rà soát (ví dụ “Mussels - Cultivated” nằm ở Confections, “Wine - Redchard Merritt” ở Dairy, “Yoghurt Tubes” ở Seafood). Giữ chúng là cờ chất lượng; không tự sửa bằng suy luận từ tên.
 
-Xem [assumptions.md](assumptions.md) về nhánh basket proxy và trạng thái KPI doanh thu. Kế hoạch xử lý trước mart/dashboard nằm trong [cleaning_plan.md](cleaning_plan.md). P2 tạo staging và xác nhận tính toàn vẹn; chưa tạo mart hay dashboard.
+Xem [assumptions.md](assumptions.md) về nhánh basket proxy và định nghĩa doanh thu theo brief. Các bước chuẩn hóa nằm trong [cleaning_plan.md](cleaning_plan.md).
+
+## Cập nhật P3 — mart đã dựng và đối chiếu
+
+Các script `sql/03_mart/03a_mart_dims.sql` đến `03c_mart_checks.sql` đã chạy trên SQL Server local, database `fmcg`.
+
+| Bảng | Số dòng |
+|---|---:|
+| `mart.dim_date` | 130 (129 ngày + Unknown) |
+| `mart.dim_product` | 453 (452 sản phẩm + Unknown) |
+| `mart.dim_customer` | 98,760 (98,759 khách + Unknown) |
+| `mart.dim_employee` | 24 (23 nhân viên + Unknown) |
+| `mart.fact_sales` | 6,758,125 |
+
+Fact giữ grain một dòng cho mỗi `sales_id`; tổng `quantity` **87,882,708** khớp staging. **67,526** dòng thiếu ngày vẫn được giữ trong fact, gán `date_key=-1` và `is_date_missing=1`. Không có khóa fact thiếu trong dimensions; `sales_id` duy nhất. Tất cả kiểm tra trong `03c` đều PASS.
+
+Theo công thức người dùng chốt từ brief:
+
+- Gross: `quantity × products.price` = **4,466,259,165.523300**.
+- Discount amount: `gross × discount` = **133,813,519.463640**.
+- Net revenue: `gross × (1 − discount)` = **4,332,445,646.059660**.
+- Tổng đối chiếu `gross − discount − net` = **0.000000** ở độ chính xác 6 số lẻ.
+
+Các amount được tính từ giá trong catalog sản phẩm và discount của dòng bán; `sales.total_price` không dùng vì toàn snapshot bằng 0. Đơn vị được trình bày theo brief (USD); nguồn không có cột currency. Không dùng `transaction_number` để tính AOV hoặc hóa đơn vì mỗi mã chỉ có một dòng.
