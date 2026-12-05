@@ -98,7 +98,7 @@ Mô hình có một fact table ở trung tâm và bốn dimension nối vào fac
 
 Các `*_key` là khóa thay thế của mart để tạo quan hệ ổn định với fact và hỗ trợ thành viên `Unknown`. Các ID nghiệp vụ như `product_id`, `customer_id`, `employee_id` vẫn được giữ để nhận diện và đối chiếu. Các dòng thiếu ngày được nối vào ngày Unknown thay vì biến mất khỏi tổng fact. Kiểm tra mart xác nhận 6.758.125 fact, tổng quantity khớp staging, `sales_id` duy nhất và toàn bộ kiểm tra khóa/amount đều PASS.
 
-## Kết quả phân tích bằng SQL
+## Kết quả phân tích các câu hỏi kinh doanh
 
 Mỗi phân tích bên dưới đi kèm tệp CSV để đối chiếu với kết quả truy vấn. [Thư mục kết quả SQL](ADHOC/)
 
